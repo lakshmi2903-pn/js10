@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Js Task 10</title>
+</head>
+
+<body>
+    <script>
+        const emp = [
+            { name: "Alex John", age: 22, position: "sofware engineer" },
+            { name: "Janu", age: 29, position: "Project Manganer" },
+            { name: "Riya", age: 33, position: "Developer" },
+            { name: "Zoya", age: 27, position: "UX designer" }
+        ];
+        console.log("Task no 1:Emploees Deails", emp);
+        //////////////////////////
+        fetch('https://dummyjson.com/products')
+            .then(res => res.json())
+            .then(data => console.log("Task no 2:list of product using fetch api", data.products));
+        ///////////////////////////
+
+        let emp1 = emp.sort((a, b) => a.age - b.age);
+        console.log("Task no 3:Sort an array of objects by age in ascending order", emp1);
+        /////////////////////////
+        const students = [
+            { name: "Arun", grade: "A" },
+            { name: "Priya", grade: "B" },
+            { name: "Suresh", grade: "A" },
+            { name: "Meera", grade: "C" }
+        ];
+
+        const topStudents = students.filter(student => student.grade === 'A');
+
+        console.log("Task no 4 :Filter an array to show only students with grade 'A'.", topStudents);
+        ///////////////////
+        fetch('https://dummyjson.com/products')
+            .then(res => res.json())
+            .then(data => {
+                const allProducts = data.products;
+                const targetName = "Kiwi";
+
+                const filteredProduct = allProducts.filter(item => item.title === targetName);
+
+                console.log(" Task no 5: Filtered Results:", filteredProduct);
+            })
+        //////////////////////////
+
+        const namesOnly = emp.map(emp => emp.name);
+        console.log("Task no 6:names", namesOnly);
+        /////////////////
+        const update = emp.map(emp => emp.position == "UX designer" ? { ...emp, position: "Senior designer" } : emp
+        );
+        console.log("Task no 7:modified: ", update[1]);
+        ////////////
+
+        const count = emp.filter(emp => emp.age > 30).length;
+
+        console.log(" Task no 8: how many are over  age 30 in Emploees :", count);
+        //////////////////////////
+        fetch('https://dummyjson.com/products')
+            .then(res => res.json())
+            .then(data => {
+                const products = data.products;
+                const searchProducts = (query) => {
+                    const results = products.filter(item =>
+                        item.title.toLowerCase().includes(query.toLowerCase())
+                    );
+                    console.log(`Task no 9: Results for "${query}":`, results);
+                };
+                searchProducts("Apple");
+            });
+        ////////////////////////
+        const inventory = [
+            { name: "asparagus", type: "vegetables" },
+            { name: "bananas", type: "fruit" },
+            { name: "cherries", type: "fruit" },
+            { name: "fish", type: "meat" }
+        ];
+
+        const grouped = Object.groupBy(inventory, ({ type }) => type);
+        console.log("Task no 10:", grouped);
+        ///////////////
+        const removeed = emp.filter(emp => emp.name !== "Riya");
+        console.log("Task no 11: ", removeed);
+        //////////////////////
+        let employees = [
+            { id: 1, name: "Alex" },
+            { id: 2, name: "Janu" }
+        ];
+        const newEmployee = { id: 3, name: "Riya" };
+
+        employees = [...employees, newEmployee];
+
+        console.log("Task no 12:", employees);
+        ///////////////////////
+        const array1 = [{ id: 1, name: "Alice" }];
+        const array2 = [{ id: 2, name: "Bob" }];
+
+        const merged = [...array1, ...array2];
+
+        console.log("Task no 13:", merged);
+        ////////////////////
+        const original = [{ id: 1, name: "Alice" }, { id: 2, name: "Bob" }];
+
+        const clone = structuredClone(original);
+
+        clone[0].name = "Zoya";
+
+        console.log("Task no 14:", original[0].name);
+        console.log("Task no 14:", clone[0].name);
+        //////////////////
+        const myInventory = [
+            { name: "Laptops", stock: 10, price: 800 },
+            { name: "Phones", stock: 25, price: 500 },
+            { name: "Tablets", stock: 15, price: 300 },
+            { name: "Monitors", stock: 8, price: 200 }
+        ];
+
+        function getTotalStock(items) {
+            return items.reduce((acc, item) => acc + item.stock, 0);
+        }
+
+        const total = getTotalStock(myInventory);
+        console.log("Task no 15: Total Stock Count:", total); 
+
+
+    </script>
+</body>
+
+</html>
